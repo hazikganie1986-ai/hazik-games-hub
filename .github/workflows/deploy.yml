@@ -1,0 +1,58 @@
+name: Deploy Hazik Games Hub
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate content and build the site
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://hazikganie1986-ai.github.io/hazik-games-hub' }}
+          BASE_PATH: ${{ vars.BASE_PATH || '/hazik-games-hub' }}
+          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN || '' }}
+        run: node scripts/build.mjs
+
+      - name: Check generated pages, links and SEO files
+        run: node scripts/check_dist.mjs
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload the built site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Memory Match</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#070b1c;color:#fff;font-family:system-ui,Segoe UI,Roboto,sans-serif;user-select:none;-webkit-user-select:none}
+body{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 10%,#172554 0,#070b1c 65%)}
+#app{width:min(96vw,520px);display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px}
+#hud{width:100%;display:flex;justify-content:space-between;font-weight:800;letter-spacing:.06em}
+#hud small{display:block;color:#93c5fd;font-size:10px;letter-spacing:.16em}#hud span{font-size:20px}
+#board{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;perspective:900px}
+.card{position:relative;aspect-ratio:1/1;border:0;background:transparent;padding:0;cursor:pointer;perspective:700px}
+.inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1);border-radius:16px}
+.card.flipped .inner,.card.matched .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{background:linear-gradient(145deg,#1e3a8a,#4c1d95);border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 22px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.15);font-size:clamp(20px,7vw,34px);color:#93c5fd}
+.back{transform:rotateY(180deg);background:linear-gradient(145deg,#0e7490,#6d28d9);border:1px solid rgba(255,255,255,.25);font-size:clamp(30px,10vw,52px);box-shadow:0 0 24px rgba(56,189,248,.25)}
+.card.matched .back{background:linear-gradient(145deg,#15803d,#0e7490);box-shadow:0 0 24px rgba(74,222,128,.4)}
+.card.matched{cursor:default}
+#overlay{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;background:rgba(4,8,24,.82);backdrop-filter:blur(5px)}
+#overlay.hide{display:none}#overlay h1{margin:0;font-size:clamp(30px,9vw,50px);text-shadow:0 0 24px #38bdf8}
+#overlay p{margin:0;color:#c7d2fe;line-height:1.5;max-width:300px}#overlay button{border:0;border-radius:999px;padding:14px 30px;font:800 14px system-ui;letter-spacing:.08em;color:#04101f;background:linear-gradient(90deg,#38bdf8,#a3e635);box-shadow:0 0 28px rgba(56,189,248,.45);cursor:pointer}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="hud"><div><small>MOVES</small><span id="moves">0</span></div><div style="text-align:center"><small>PAIRS</small><span id="pairs">0 / 8</span></div><div style="text-align:right"><small>TIME</small><span id="time">0:00</span></div></div>
+<div id="board" aria-label="Memory Match board"></div>
+</div>
+<div id="overlay"><h1>MEMORY MATCH</h1><p>Flip two cards at a time. Find all eight pairs in as few moves as you can.</p><button id="start">SHUFFLE &amp; PLAY</button></div>
+<script>
+(()=>{
+const board=document.getElementById('board'),movesEl=document.getElementById('moves'),pairsEl=document.getElementById('pairs'),timeEl=document.getElementById('time'),overlay=document.getElementById('overlay'),startBtn=document.getElementById('start');
+const SYMBOLS=['🚀','👾','🎮','🏆','⭐','🔥','🧩','🪐'];let deck=[],first=null,second=null,lock=false,moves=0,pairs=0,startedAt=0,timer=null,started=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function start(){clearInterval(timer);deck=shuffle([...SYMBOLS,...SYMBOLS]);board.innerHTML='';first=second=null;lock=false;moves=0;pairs=0;started=false;startedAt=0;movesEl.textContent='0';pairsEl.textContent='0 / 8';timeEl.textContent='0:00';overlay.classList.add('hide');
+deck.forEach((sym,i)=>{const b=document.createElement('button');b.className='card';b.type='button';b.dataset.sym=sym;b.dataset.i=i;b.setAttribute('aria-label','Hidden card '+(i+1));b.innerHTML='<span class="inner"><span class="face front">?</span><span class="face back">'+sym+'</span></span>';b.addEventListener('click',()=>flip(b));board.appendChild(b)})}
+function tick(){timeEl.textContent=fmt(Math.floor((Date.now()-startedAt)/1000))}
+function flip(card){if(lock||card.classList.contains('flipped')||card.classList.contains('matched'))return;if(!started){started=true;startedAt=Date.now();timer=setInterval(tick,250)}card.classList.add('flipped');card.setAttribute('aria-label','Card showing '+card.dataset.sym);
+if(!first){first=card;return}second=card;moves++;movesEl.textContent=moves;lock=true;
+if(first.dataset.sym===second.dataset.sym){setTimeout(()=>{first.classList.add('matched');second.classList.add('matched');first=second=null;lock=false;pairs++;pairsEl.textContent=pairs+' / 8';if(pairs===8)win()},420)}else{setTimeout(()=>{first.classList.remove('flipped');second.classList.remove('flipped');first.setAttribute('aria-label','Hidden card');second.setAttribute('aria-label','Hidden card');first=second=null;lock=false},800)}}
+function win(){clearInterval(timer);const secs=Math.floor((Date.now()-startedAt)/1000);const best=+(localStorage.getItem('memoryMatchBest')||99999);if(moves<best)localStorage.setItem('memoryMatchBest',moves);overlay.querySelector('h1').textContent='ALL MATCHED!';overlay.querySelector('p').textContent='You cleared the board in '+moves+' moves and '+fmt(secs)+'. Best: '+Math.min(best,moves)+' moves.';startBtn.textContent='PLAY AGAIN';overlay.classList.remove('hide')}
+startBtn.addEventListener('click',start);
+start();
+})();
+</script>
+</body>
+</html>

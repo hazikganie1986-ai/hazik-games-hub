@@ -1,0 +1,18 @@
+{
+  "name": "hazik-games-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hazik Games Hub — a free game download library with a GitHub-backed admin studio.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check_dist.mjs",
+    "covers": "python3 scripts/make_covers.py",
+    "test": "node scripts/test_site.mjs",
+    "test:admin": "node scripts/test_admin.mjs",
+    "mock:github": "node scripts/mock_github.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Pixel Quest</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0a0618;color:#fff;font-family:system-ui,Segoe UI,Roboto,sans-serif;touch-action:none;user-select:none}
+body{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 10%,#3b1d6e 0,#0a0618 65%)}
+#app{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px}
+#hud{width:min(96vw,760px);display:flex;justify-content:space-between;align-items:center;font-weight:800;letter-spacing:.06em}
+#hud small{display:block;color:#c4b5fd;font-size:10px;letter-spacing:.16em}#hud span{font-size:20px}
+#stage{position:relative;width:min(96vw,760px);aspect-ratio:16/9;max-height:62vh;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.15);box-shadow:0 0 50px rgba(139,92,246,.35)}
+canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+#pad{width:min(96vw,760px);display:flex;justify-content:space-between;gap:10px}
+#pad .group{display:flex;gap:10px}
+#pad button{width:70px;height:56px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.08);color:#fff;font:800 20px system-ui;cursor:pointer;touch-action:none}
+#pad button:active{background:rgba(139,92,246,.55)}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;background:rgba(8,4,24,.78);backdrop-filter:blur(4px)}
+#overlay.hide{display:none}#overlay h1{margin:0;font-size:clamp(26px,7vw,46px);text-shadow:0 0 22px #a78bfa}
+#overlay p{margin:0;color:#d8d0f5;line-height:1.45;max-width:330px;font-size:14px}#overlay button{margin-top:6px;border:0;border-radius:999px;padding:13px 28px;font:800 14px system-ui;letter-spacing:.08em;color:#150a2e;background:linear-gradient(90deg,#fbbf24,#f472b6);box-shadow:0 0 26px rgba(244,114,182,.4);cursor:pointer}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="hud"><div><small>COINS</small><span id="coins">0 / 0</span></div><div style="text-align:right"><small>ATTEMPTS</small><span id="tries">1</span></div></div>
+<div id="stage"><canvas id="c" width="640" height="360" aria-label="Pixel Quest game"></canvas><div id="overlay"><h1>PIXEL QUEST</h1><p>Run, jump and collect every coin on the way to the golden flag. Three checkpoints are hidden along the route.</p><button id="start">START ADVENTURE</button></div></div>
+<div id="pad"><div class="group"><button data-k="left" aria-label="Move left">◀</button><button data-k="right" aria-label="Move right">▶</button></div><button data-k="jump" aria-label="Jump" style="width:96px">JUMP</button></div>
+</div>
+<script>
+(()=>{
+const c=document.getElementById('c'),x=c.getContext('2d'),W=640,H=360,WORLD=2500;
+const coinsEl=document.getElementById('coins'),triesEl=document.getElementById('tries'),overlay=document.getElementById('overlay'),startBtn=document.getElementById('start');
+const keys={left:false,right:false,jump:false};let running=false,started=false,cam=0,tries=1,coinsGot=0,last=0;
+const solids=[[0,320,520,40],[620,320,480,40],[1200,320,550,40],[1850,320,650,40],[300,250,110,18],[760,235,130,18],[1040,190,90,18],[1320,245,150,18],[1580,210,100,18],[1990,250,130,18]];
+const coinDefs=[[180,270],[360,205],[500,270],[780,190],[850,190],[1000,280],[1120,150],[1360,200],[1430,200],[1640,165],[1750,270],[2040,205],[2110,205],[2260,270]];
+let coins=[],player,goal={x:2380,y:262,w:26,h:58},won=false,spawn={x:40,y:270};
+for(let i=0;i<70;i++){const cx=Math.random()*WORLD,cy=40+Math.random()*170;/* sky decoration */}
+function resetCoins(){coins=coinDefs.map(([cx,cy])=>({x:cx,y:cy,r:9,got:false}));coinsGot=0;coinsEl.textContent='0 / '+coins.length}
+function resetPlayer(){player={x:spawn.x,y:spawn.y,w:24,h:32,vx:0,vy:0,onGround:false,face:1,anim:0}}
+function start(){if(!started){started=true;resetCoins();tries=1}else{resetCoins();tries=1}resetPlayer();cam=0;won=false;triesEl.textContent=tries;running=true;overlay.classList.add('hide');last=performance.now();requestAnimationFrame(loop)}
+function over(msg,sub){running=false;overlay.querySelector('h1').textContent=msg;overlay.querySelector('p').textContent=sub;startBtn.textContent='PLAY AGAIN';overlay.classList.remove('hide')}
+function setKey(k,v){keys[k]=v}
+addEventListener('keydown',e=>{const k=e.key;if(['ArrowLeft','a','A'].includes(k)){setKey('left',true);e.preventDefault()}if(['ArrowRight','d','D'].includes(k)){setKey('right',true);e.preventDefault()}if(['ArrowUp','w','W',' '].includes(k)){setKey('jump',true);e.preventDefault()}if(k==='Enter'&&!running)start()});
+addEventListener('keyup',e=>{const k=e.key;if(['ArrowLeft','a','A'].includes(k))setKey('left',false);if(['ArrowRight','d','D'].includes(k))setKey('right',false);if(['ArrowUp','w','W',' '].includes(k))setKey('jump',false)});
+document.getElementById('pad').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();setKey(b.dataset.k,true)});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>document.getElementById('pad').addEventListener(ev,e=>{const b=e.target.closest('button');if(!b)return;setKey(b.dataset.k,false)}));
+startBtn.addEventListener('click',start);
+function rectHit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
+function update(dt){const speed=210,acc=1800,friction=1500,max=260;let dir=(keys.right?1:0)-(keys.left?1:0);
+if(dir){player.vx+=dir*acc*dt;player.face=dir}else{const f=friction*dt;player.vx=Math.abs(player.vx)<=f?0:player.vx-Math.sign(player.vx)*f}
+player.vx=Math.max(-max,Math.min(max,player.vx));
+if(keys.jump&&player.onGround){player.vy=-575;player.onGround=false}
+player.vy+=1550*dt;player.x+=player.vx*dt;player.x=Math.max(0,Math.min(WORLD-player.w,player.x));
+const oldY=player.y;player.y+=player.vy*dt;player.onGround=false;
+for(const [sx,sy,sw,sh] of solids){const s={x:sx,y:sy,w:sw,h:sh};if(!rectHit(player,s))continue;if(player.vy>=0&&oldY+player.h<=sy+8){player.y=sy-player.h;player.vy=0;player.onGround=true}else if(player.vy<0&&oldY>=sy+sh-8){player.y=sy+sh;player.vy=0}else if(player.vx>0){player.x=sx-player.w}else if(player.vx<0){player.x=sx+sw}}
+if(player.y>H+80){tries++;triesEl.textContent=tries;resetPlayer();player.x=Math.max(0,Math.min(WORLD-player.w,spawn.x-20));player.y=spawn.y-100}
+if(player.x>900&&player.x<1200)spawn={x:980,y:270};else if(player.x>1450&&player.x<1850)spawn={x:1560,y:270};
+for(const co of coins){if(!co.got&&Math.abs(player.x+12-co.x)<24&&Math.abs(player.y+16-co.y)<28){co.got=true;coinsGot++;coinsEl.textContent=coinsGot+' / '+coins.length}}
+if(rectHit(player,goal)&&!won){won=true;running=false;overlay.querySelector('h1').textContent='QUEST COMPLETE!';overlay.querySelector('p').textContent='You collected '+coinsGot+' of '+coins.length+' coins in '+tries+' attempt'+(tries>1?'s':'')+'. The flag is yours.';startBtn.textContent='RUN IT BACK';overlay.classList.remove('hide')}
+cam+=(Math.max(0,Math.min(WORLD-W,player.x-250))-cam)*Math.min(1,dt*8)}
+function loop(t){if(!running)return;const dt=Math.min(.033,(t-last)/1000);last=t;update(dt);draw();requestAnimationFrame(loop)}
+function draw(){const sky=x.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#2b1055');sky.addColorStop(.55,'#7c3aed');sky.addColorStop(.75,'#f472b6');sky.addColorStop(1,'#fb923c');x.fillStyle=sky;x.fillRect(0,0,W,H);
+x.fillStyle='#fde68a';x.beginPath();x.arc(500-cam*.08,90,42,0,7);x.fill();
+for(let i=0;i<9;i++){const hx=((i*310)-cam*.22)%(WORLD+400);const hh=70+((i*53)%70);x.fillStyle=i%2?'#3b1f6e':'#2a1552';x.beginPath();x.moveTo(hx-150,320);x.lineTo(hx,320-hh);x.lineTo(hx+150,320);x.closePath();x.fill()}
+x.save();x.translate(-cam,0);
+for(const [sx,sy,sw,sh] of solids){x.fillStyle='#4c1d95';x.fillRect(sx,sy,sw,sh);x.fillStyle='#a78bfa';x.fillRect(sx,sy,sw,8);x.fillStyle='#22d3ee';for(let gx=sx+8;gx<sx+sw-6;gx+=28){x.fillRect(gx,sy+18,10,5)}}
+for(const co of coins){if(co.got)continue;const bob=Math.sin(performance.now()/220+co.x)*4;x.save();x.shadowColor='#fbbf24';x.shadowBlur=14;x.fillStyle='#fde047';x.beginPath();x.arc(co.x,co.y+bob,co.r,0,7);x.fill();x.fillStyle='#f59e0b';x.beginPath();x.arc(co.x,co.y+bob,co.r*.55,0,7);x.fill();x.restore()}
+x.fillStyle='#e5e7eb';x.fillRect(goal.x,goal.y,5,goal.h);x.fillStyle='#fbbf24';x.beginPath();x.moveTo(goal.x+5,goal.y+2);x.lineTo(goal.x+40,goal.y+15);x.lineTo(goal.x+5,goal.y+28);x.closePath();x.fill();
+const bob=player.onGround?Math.sin(performance.now()/90)*(Math.abs(player.vx)>20?2:0):0;x.save();x.translate(player.x,player.y+bob);
+x.fillStyle='#111827';x.fillRect(2,28,9,5);x.fillRect(13,28,9,5);x.fillStyle='#22d3ee';x.fillRect(0,8,24,20);x.fillStyle='#fde68a';x.fillRect(4,0,16,12);x.fillStyle='#0f172a';x.fillRect(player.face>0?13:6,4,4,4);x.fillStyle='#fb7185';x.fillRect(player.face>0?0:18,22,6,6);x.restore();x.restore()}
+})();
+</script>
+</body>
+</html>

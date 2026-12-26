@@ -1,0 +1,106 @@
+{
+  "settings": {
+    "siteName": "Hazik Games Hub",
+    "tagline": "Free games. Fast downloads. Zero clutter.",
+    "creator": "Hazik Altaf",
+    "contactEmail": "hazikganie1986@gmail.com",
+    "heroEyebrow": "Original indie drops · Free forever",
+    "heroTitle": "Your next favourite game is one tap away.",
+    "heroText": "Hand-picked Android, PC and browser games with clean download pages, clear file sizes and no sign-up walls. Every starter title here is an original Hazik Games Hub build.",
+    "announcement": "Fresh indie games, checked and ready to download — no account needed.",
+    "seoTitle": "Hazik Games Hub — Free Game Downloads for Android, PC & Web",
+    "seoDescription": "Download free indie games at Hazik Games Hub. Browse action, arcade, puzzle, adventure and racing games with clear file sizes, versions and safe download pages. Created by Hazik Altaf.",
+    "footerText": "A creator-run game library for players who just want to play. Every listing is either an original Hazik Games Hub build or a game we have permission to share.",
+    "aboutTitle": "Games should be easy to find, easy to trust and easy to play.",
+    "aboutText": "Hazik Games Hub started with a simple idea: a game download page should tell you exactly what you are getting before you tap the button. No fake countdowns, no five-step redirect chains and no account wall.\n\nEvery starter game on the site is an original HTML5 build made for this hub. They are small, free and playable offline once downloaded. As the library grows, the same details page format will carry Android APKs, Windows ZIPs and links to trusted external downloads.\n\nThe hub is designed, built and maintained by Hazik Altaf. If you made a game and want it listed, or if something on the site needs fixing, use the contact page.",
+    "gscVerification": "",
+    "social": {
+      "instagram": "",
+      "youtube": "",
+      "x": ""
+    },
+    "downloadNote": "Only download games from creators you trust. Our starter ZIPs are original HTML5 builds; external links are opened on the publisher's own site."
+  },
+  "categories": [
+    {
+      "id": "action",
+      "name": "Action",
+      "slug": "action",
+      "icon": "flame",
+      "color": "#ff5c7a",
+      "description": "Fast reflexes, big explosions and high-score chases. These games are built for short, punchy sessions."
+    },
+    {
+      "id": "arcade",
+      "name": "Arcade",
+      "slug": "arcade",
+      "icon": "zap",
+      "color": "#22d3ee",
+      "description": "Classic one-more-go energy with modern neon polish. Easy to learn, hard to put down."
+    },
+    {
+      "id": "puzzle",
+      "name": "Puzzle",
+      "slug": "puzzle",
+      "icon": "brain",
+      "color": "#a78bfa",
+      "description": "Clever blocks, matching pairs and satisfying solutions. Slow down and think your way through."
+    },
+    {
+      "id": "adventure",
+      "name": "Adventure",
+      "slug": "adventure",
+      "icon": "mountain",
+      "color": "#fbbf24",
+      "description": "Tiny worlds with coins to collect, checkpoints to reach and a flag waiting at the end."
+    },
+    {
+      "id": "casual",
+      "name": "Casual",
+      "slug": "casual",
+      "icon": "star",
+      "color": "#34d399",
+      "description": "Friendly pick-up-and-play games for a coffee break, a commute or a lazy Sunday."
+    },
+    {
+      "id": "racing",
+      "name": "Racing",
+      "slug": "racing",
+      "icon": "car",
+      "color": "#fb923c",
+      "description": "Neon roads, quick lane changes and endless horizons. Just don't hit the traffic."
+    }
+  ],
+  "banners": [
+    {
+      "id": "banner-neon-drift",
+      "eyebrow": "Featured · Arcade racer",
+      "title": "Chase the horizon in Neon Drift",
+      "text": "Three lanes, endless traffic and a synthwave sky. Tap left or right, find your rhythm and beat your best score.",
+      "image": "assets/img/covers/neon-drift.webp",
+      "gameSlug": "neon-drift",
+      "ctaLabel": "Download Neon Drift",
+      "active": true
+    },
+    {
+      "id": "banner-orbit-guard",
+      "eyebrow": "Featured · Space shooter",
+      "title": "Hold the line in Orbit Guard",
+      "text": "Your cannons fire automatically. You steer, dodge the meteor belt and keep the station's last three shields alive.",
+      "image": "assets/img/covers/orbit-guard.webp",
+      "gameSlug": "orbit-guard",
+      "ctaLabel": "Download Orbit Guard",
+      "active": true
+    },
+    {
+      "id": "banner-pixel-quest",
+      "eyebrow": "Featured · Retro platformer",
+      "title": "A tiny big adventure in Pixel Quest",
+      "text": "Run, jump, grab fourteen coins and reach the golden flag. Three checkpoints and unlimited attempts included.",
+      "image": "assets/img/covers/pixel-quest.webp",
+      "gameSlug": "pixel-quest",
+      "ctaLabel": "Download Pixel Quest",
+      "active": true
+    }
+  ]
+}
