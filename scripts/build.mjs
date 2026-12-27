@@ -144,8 +144,8 @@ function renderPage({
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${attr(desc)}">
-<meta name="theme-color" content="#07060f">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="${admin ? "#07060f" : "#ffffff"}">
+<meta name="color-scheme" content="${admin ? "dark" : "light"}">
 <meta name="hg-base" content="${attr(BASE_PATH)}">
 <meta name="hg-site-url" content="${attr(SITE_URL)}">
 ${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
@@ -171,6 +171,7 @@ ${extraMeta}
 <link rel="manifest" href="${url("site.webmanifest")}">
 <link rel="preload" href="${url("assets/fonts/sora-latin-wght-normal.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${url(admin ? "assets/css/admin.css" : "assets/css/main.css")}?v=${encodeURIComponent(BUILD_ID)}">
+${admin ? "" : `<link rel="stylesheet" href="${url("assets/css/light.css")}?v=${encodeURIComponent(BUILD_ID)}">`}
 ${ld}
 </head>
 <body${bodyClass ? ` class="${attr(bodyClass)}"` : ""}>
@@ -309,11 +310,11 @@ function breadcrumbs(items) {
   return `<nav aria-label="Breadcrumb"><ol class="breadcrumbs">${items.map((it, i) => i === items.length - 1 ? `<li aria-current="page">${esc(it.label)}</li>` : `<li><a href="${it.href}">${esc(it.label)}</a></li>`).join("")}</ol></nav>`;
 }
 function trustPoints() {
-  return `<ul class="hero-points"><li>No account needed</li><li>Direct download links</li><li>Original indie builds</li></ul>`;
+  return `<ul class="hero-points"><li>No account needed</li><li>Direct download links</li><li>Clear file details</li></ul>`;
 }
 function ctaBand() {
   return `<section class="section section-tight"><div class="container"><div class="cta-band reveal">
-  <div><span class="eyebrow">Built by a creator, for players</span><h2>Made a game? Let's get it listed.</h2><p>Send the name, platform, file size and a download link. If it is yours or you have permission to share it, it can be the next card on the hub.</p></div>
+  <div><span class="eyebrow">Game submissions</span><h2>Want your game listed?</h2><p>Send the name, platform, file size and a download link. If it is yours or you have permission to share it, it can be the next card on the hub.</p></div>
   <a class="btn btn-light btn-lg" href="${url("contact/")}">${icon("send")} Pitch your game</a>
 </div></div></section>`;
 }
@@ -326,7 +327,7 @@ function homePage() {
     eyebrow: settings.heroEyebrow,
     title: settings.heroTitle,
     text: settings.heroText,
-    image: fallbackGame ? fallbackGame.cover : "assets/img/og-image.jpg",
+    image: fallbackGame ? fallbackGame.cover : "",
     gameSlug: fallbackGame ? fallbackGame.slug : "",
     ctaLabel: fallbackGame ? `Download ${fallbackGame.title}` : "Browse games",
     active: true,
@@ -334,25 +335,26 @@ function homePage() {
   const heroSlides = slides.map((b, i) => {
     const game = b.gameSlug ? gameBySlug.get(b.gameSlug) : null;
     const cat = game ? categoryOf(game) : categories[0];
-    const image = b.image || (game ? game.cover : "assets/img/og-image.jpg");
+    const image = b.image || (game ? game.cover : "");
     const href = game ? url(`games/${game.slug}/`) : url("games/");
     const heading = i === 0 ? `<h1>${esc(b.title)}</h1>` : `<h2 class="hero-title">${esc(b.title)}</h2>`;
-    return `<article class="hero-slide" style="--accent:${attr(cat.color)}" data-hero-slide aria-hidden="${i === 0 ? "false" : "true"}">
+    const art = image ? `
+  <div class="hero-art">
+    <div class="hero-cover"><img src="${asset(image)}" alt="${attr(game ? `${game.title} cover art` : settings.siteName)}" width="1200" height="675" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>
+    <span class="hero-float rating">${icon("star")} Free download</span>
+    <span class="hero-float size"><span class="dot-live" aria-hidden="true"></span> ${game ? `${esc(game.fileSize)} · v${esc(game.version)}` : "Updated weekly"}</span>
+  </div>` : "";
+    return `<article class="hero-slide${image ? "" : " hero-slide-text"}" style="--accent:${attr(cat.color)}" data-hero-slide aria-hidden="${i === 0 ? "false" : "true"}">
   <div class="hero-copy">
     <span class="eyebrow">${esc(b.eyebrow || "Featured game")}</span>
     ${heading}
     <p class="hero-lead">${esc(b.text)}</p>
     <div class="hero-actions">
       <a class="btn btn-primary btn-lg" href="${href}">${icon("download")} ${esc(b.ctaLabel || "Download now")}</a>
-      <a class="btn btn-ghost btn-lg" href="${url("games/")}">Browse all games ${icon("arrow-right")}</a>
+      ${game ? `<a class="btn btn-ghost btn-lg" href="${url("games/")}">Browse all games ${icon("arrow-right")}</a>` : ""}
     </div>
     ${trustPoints()}
-  </div>
-  <div class="hero-art">
-    <div class="hero-cover"><img src="${asset(image)}" alt="${attr(game ? `${game.title} cover art` : settings.siteName)}" width="1200" height="675" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>
-    <span class="hero-float rating">${icon("star")} Free download</span>
-    <span class="hero-float size"><span class="dot-live" aria-hidden="true"></span> ${game ? `${esc(game.fileSize)} · v${esc(game.version)}` : "Updated weekly"}</span>
-  </div>
+  </div>${art}
 </article>`;
   }).join("");
   const dots = slides.map((_, i) => `<button class="hero-dot${i === 0 ? " active" : ""}" type="button" aria-label="Show featured game ${i + 1}" data-hero-dot="${i}"></button>`).join("");
@@ -397,25 +399,25 @@ function homePage() {
 </section>
 <section class="section" id="latest">
   <div class="container">
-    <div class="section-head reveal"><div><span class="eyebrow">Fresh from the hub</span><h2>Latest releases</h2><p>Newest first. Every card shows the platform, version and file size before you open it.</p></div><a class="text-link" href="${url("games/")}">View all games ${icon("arrow-right")}</a></div>
-    ${latest.length ? gameGrid(latest) : `<div class="empty-state"><h3>No games published yet</h3><p>The library is empty right now. Add your first game from the admin studio and it will appear here automatically.</p><a class="btn btn-primary" href="${url("admin/")}">Open admin studio</a></div>`}
+    <div class="section-head reveal"><div><span class="eyebrow">New games</span><h2>Latest releases</h2><p>Newest first. Every card shows the platform, version and file size before you open it.</p></div><a class="text-link" href="${url("games/")}">View all games ${icon("arrow-right")}</a></div>
+    ${latest.length ? gameGrid(latest) : `<div class="empty-state"><h3>No games published yet</h3><p>New games will appear here as soon as they are added.</p><a class="btn btn-primary" href="${url("categories/")}">Browse categories</a></div>`}
   </div>
 </section>
 <section class="section section-alt" id="categories">
   <div class="container">
-    <div class="section-head reveal"><div><span class="eyebrow">Find your genre</span><h2>Explore by category</h2><p>From quick arcade runs to slower puzzle sessions, pick the mood and jump in.</p></div><a class="text-link" href="${url("categories/")}">All categories ${icon("arrow-right")}</a></div>
+    <div class="section-head reveal"><div><span class="eyebrow">Categories</span><h2>Explore by category</h2><p>From quick arcade runs to slower puzzle sessions, pick the mood and jump in.</p></div><a class="text-link" href="${url("categories/")}">All categories ${icon("arrow-right")}</a></div>
     <div class="category-grid">${cats}</div>
   </div>
 </section>
 ${popular.length ? `<section class="section" id="popular">
   <div class="container">
-    <div class="section-head reveal"><div><span class="eyebrow">Player favourites</span><h2>Popular picks</h2><p>The games getting the most play time from the starter collection.</p></div><a class="text-link" href="${url("games/?sort=popular")}">See popular first ${icon("arrow-right")}</a></div>
+    <div class="section-head reveal"><div><span class="eyebrow">Player favourites</span><h2>Popular picks</h2><p>A few picks from the library.</p></div><a class="text-link" href="${url("games/?sort=popular")}">See popular first ${icon("arrow-right")}</a></div>
     ${gameGrid(popular)}
   </div>
 </section>` : ""}
 <section class="section section-alt">
   <div class="container">
-    <div class="section-head center reveal"><div><span class="eyebrow">Why this hub</span><h2>Built to get you playing, not clicking</h2><p>No countdown timers, no fake buttons and no account wall between you and the file.</p></div></div>
+    <div class="section-head center reveal"><div><span class="eyebrow">About the site</span><h2>Simple by design</h2><p>No countdown timers, no extra steps and no account needed.</p></div></div>
     <div class="feature-grid">
       <div class="feature-card reveal"><span class="feature-icon">${icon("download")}</span><h3>Direct downloads</h3><p>One clear Download Game button. Local files show progress in the browser; external links open on the publisher's page.</p></div>
       <div class="feature-card reveal"><span class="feature-icon">${icon("shield")}</span><h3>Clear file details</h3><p>Version, size, platform and file type are shown up front, so there are no surprises after the click.</p></div>
@@ -426,7 +428,7 @@ ${popular.length ? `<section class="section" id="popular">
 </section>
 <section class="section">
   <div class="container">
-    <div class="section-head center reveal"><div><span class="eyebrow">How it works</span><h2>Three taps from here to playing</h2></div></div>
+    <div class="section-head center reveal"><div><span class="eyebrow">Steps</span><h2>How it works</h2></div></div>
     <div class="steps-grid">
       <div class="step-card reveal"><span class="step-num">1</span><h3>Pick a game</h3><p>Browse by category or search by title. Open the details page to see what is inside.</p></div>
       <div class="step-card reveal"><span class="step-num">2</span><h3>Tap Download Game</h3><p>Grab the ZIP or APK directly, or follow the verified link to the publisher's download page.</p></div>
@@ -887,8 +889,8 @@ write("site.webmanifest", JSON.stringify({
   start_url: url(""),
   scope: url(""),
   display: "standalone",
-  background_color: "#07060f",
-  theme_color: "#07060f",
+  background_color: "#ffffff",
+  theme_color: "#ffffff",
   icons: [
     { src: url("assets/img/icon-192.png"), sizes: "192x192", type: "image/png" },
     { src: url("assets/img/icon-512.png"), sizes: "512x512", type: "image/png" },

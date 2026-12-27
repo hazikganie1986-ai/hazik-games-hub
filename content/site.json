@@ -1,25 +1,25 @@
 {
   "settings": {
     "siteName": "Hazik Games Hub",
-    "tagline": "Free games. Fast downloads. Zero clutter.",
+    "tagline": "Free games. Simple downloads.",
     "creator": "Hazik Altaf",
     "contactEmail": "hazikganie1986@gmail.com",
-    "heroEyebrow": "Original indie drops · Free forever",
-    "heroTitle": "Your next favourite game is one tap away.",
-    "heroText": "Hand-picked Android, PC and browser games with clean download pages, clear file sizes and no sign-up walls. Every starter title here is an original Hazik Games Hub build.",
-    "announcement": "Fresh indie games, checked and ready to download — no account needed.",
-    "seoTitle": "Hazik Games Hub — Free Game Downloads for Android, PC & Web",
-    "seoDescription": "Download free indie games at Hazik Games Hub. Browse action, arcade, puzzle, adventure and racing games with clear file sizes, versions and safe download pages. Created by Hazik Altaf.",
-    "footerText": "A creator-run game library for players who just want to play. Every listing is either an original Hazik Games Hub build or a game we have permission to share.",
-    "aboutTitle": "Games should be easy to find, easy to trust and easy to play.",
-    "aboutText": "Hazik Games Hub started with a simple idea: a game download page should tell you exactly what you are getting before you tap the button. No fake countdowns, no five-step redirect chains and no account wall.\n\nEvery starter game on the site is an original HTML5 build made for this hub. They are small, free and playable offline once downloaded. As the library grows, the same details page format will carry Android APKs, Windows ZIPs and links to trusted external downloads.\n\nThe hub is designed, built and maintained by Hazik Altaf. If you made a game and want it listed, or if something on the site needs fixing, use the contact page.",
+    "heroEyebrow": "Free game downloads",
+    "heroTitle": "Find a game. Download it. Play.",
+    "heroText": "A simple library for free games. Check the version and file size, then download without making an account.",
+    "announcement": "Free game downloads — no account needed.",
+    "seoTitle": "Hazik Games Hub — Free Game Downloads",
+    "seoDescription": "Download free games at Hazik Games Hub. Browse by category, check the version and file size, and open a simple download page.",
+    "footerText": "A small, creator-run game library. Every listing is added by the site owner and must be a game we have permission to share.",
+    "aboutTitle": "A simple place to download games.",
+    "aboutText": "Hazik Games Hub is a small, creator-run game library. The aim is simple: show the game name, version, file size and platform clearly, then let you download without making an account or jumping through redirects.\n\nGames are added by the site owner from the admin studio. Only games we built, own or have permission to share are listed. If you own a game and want it removed, send a message from the contact page and it will be taken down.\n\nHazik Games Hub is designed and maintained by Hazik Altaf.",
     "gscVerification": "",
     "social": {
       "instagram": "",
       "youtube": "",
       "x": ""
     },
-    "downloadNote": "Only download games from creators you trust. Our starter ZIPs are original HTML5 builds; external links are opened on the publisher's own site."
+    "downloadNote": "Only download games from creators you trust. Local files are served from this site; external links open on the publisher's own site."
   },
   "categories": [
     {
