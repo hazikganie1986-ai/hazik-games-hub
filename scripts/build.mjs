@@ -398,7 +398,7 @@ function homePage() {
 <section class="section" id="latest">
   <div class="container">
     <div class="section-head reveal"><div><span class="eyebrow">Fresh from the hub</span><h2>Latest releases</h2><p>Newest first. Every card shows the platform, version and file size before you open it.</p></div><a class="text-link" href="${url("games/")}">View all games ${icon("arrow-right")}</a></div>
-    ${gameGrid(latest)}
+    ${latest.length ? gameGrid(latest) : `<div class="empty-state"><h3>No games published yet</h3><p>The library is empty right now. Add your first game from the admin studio and it will appear here automatically.</p><a class="btn btn-primary" href="${url("admin/")}">Open admin studio</a></div>`}
   </div>
 </section>
 <section class="section section-alt" id="categories">

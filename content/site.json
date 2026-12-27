@@ -71,36 +71,5 @@
       "description": "Neon roads, quick lane changes and endless horizons. Just don't hit the traffic."
     }
   ],
-  "banners": [
-    {
-      "id": "banner-neon-drift",
-      "eyebrow": "Featured · Arcade racer",
-      "title": "Chase the horizon in Neon Drift",
-      "text": "Three lanes, endless traffic and a synthwave sky. Tap left or right, find your rhythm and beat your best score.",
-      "image": "assets/img/covers/neon-drift.webp",
-      "gameSlug": "neon-drift",
-      "ctaLabel": "Download Neon Drift",
-      "active": true
-    },
-    {
-      "id": "banner-orbit-guard",
-      "eyebrow": "Featured · Space shooter",
-      "title": "Hold the line in Orbit Guard",
-      "text": "Your cannons fire automatically. You steer, dodge the meteor belt and keep the station's last three shields alive.",
-      "image": "assets/img/covers/orbit-guard.webp",
-      "gameSlug": "orbit-guard",
-      "ctaLabel": "Download Orbit Guard",
-      "active": true
-    },
-    {
-      "id": "banner-pixel-quest",
-      "eyebrow": "Featured · Retro platformer",
-      "title": "A tiny big adventure in Pixel Quest",
-      "text": "Run, jump, grab fourteen coins and reach the golden flag. Three checkpoints and unlimited attempts included.",
-      "image": "assets/img/covers/pixel-quest.webp",
-      "gameSlug": "pixel-quest",
-      "ctaLabel": "Download Pixel Quest",
-      "active": true
-    }
-  ]
+  "banners": []
 }
