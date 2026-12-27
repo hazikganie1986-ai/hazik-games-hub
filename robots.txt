@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /hazik-games-hub/admin/
+Disallow: /hazik-games-hub/search/
+
+Sitemap: https://hazikganie1986-ai.github.io/hazik-games-hub/sitemap.xml

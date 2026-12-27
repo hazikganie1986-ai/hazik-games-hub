@@ -1,0 +1,75 @@
+{
+  "settings": {
+    "siteName": "Hazik Games Hub",
+    "tagline": "Free games. Simple downloads.",
+    "creator": "Hazik Altaf",
+    "contactEmail": "hazikganie1986@gmail.com",
+    "heroEyebrow": "Free game downloads",
+    "heroTitle": "Find a game. Download it. Play.",
+    "heroText": "A simple library for free games. Check the version and file size, then download without making an account.",
+    "announcement": "Free game downloads — no account needed.",
+    "seoTitle": "Hazik Games Hub — Free Game Downloads",
+    "seoDescription": "Download free games at Hazik Games Hub. Browse by category, check the version and file size, and open a simple download page.",
+    "footerText": "A small, creator-run game library. Every listing is added by the site owner and must be a game we have permission to share.",
+    "aboutTitle": "A simple place to download games.",
+    "aboutText": "Hazik Games Hub is a small, creator-run game library. The aim is simple: show the game name, version, file size and platform clearly, then let you download without making an account or jumping through redirects.\n\nGames are added by the site owner from the admin studio. Only games we built, own or have permission to share are listed. If you own a game and want it removed, send a message from the contact page and it will be taken down.\n\nHazik Games Hub is designed and maintained by Hazik Altaf.",
+    "gscVerification": "",
+    "social": {
+      "instagram": "",
+      "youtube": "",
+      "x": ""
+    },
+    "downloadNote": "Only download games from creators you trust. Local files are served from this site; external links open on the publisher's own site."
+  },
+  "categories": [
+    {
+      "id": "action",
+      "name": "Action",
+      "slug": "action",
+      "icon": "flame",
+      "color": "#ff5c7a",
+      "description": "Fast reflexes, big explosions and high-score chases. These games are built for short, punchy sessions."
+    },
+    {
+      "id": "arcade",
+      "name": "Arcade",
+      "slug": "arcade",
+      "icon": "zap",
+      "color": "#22d3ee",
+      "description": "Classic one-more-go energy with modern neon polish. Easy to learn, hard to put down."
+    },
+    {
+      "id": "puzzle",
+      "name": "Puzzle",
+      "slug": "puzzle",
+      "icon": "brain",
+      "color": "#a78bfa",
+      "description": "Clever blocks, matching pairs and satisfying solutions. Slow down and think your way through."
+    },
+    {
+      "id": "adventure",
+      "name": "Adventure",
+      "slug": "adventure",
+      "icon": "mountain",
+      "color": "#fbbf24",
+      "description": "Tiny worlds with coins to collect, checkpoints to reach and a flag waiting at the end."
+    },
+    {
+      "id": "casual",
+      "name": "Casual",
+      "slug": "casual",
+      "icon": "star",
+      "color": "#34d399",
+      "description": "Friendly pick-up-and-play games for a coffee break, a commute or a lazy Sunday."
+    },
+    {
+      "id": "racing",
+      "name": "Racing",
+      "slug": "racing",
+      "icon": "car",
+      "color": "#fb923c",
+      "description": "Neon roads, quick lane changes and endless horizons. Just don't hit the traffic."
+    }
+  ],
+  "banners": []
+}
